@@ -1,0 +1,994 @@
+{
+ "ability_incendiary_projectile": {
+  "name": "Napalm",
+  "icon": "file://{images}/hud/abilities/inferno_molotov.psd"
+ },
+ "ability_flame_dash": {
+  "name": "Flame Dash",
+  "icon": "file://{images}/hud/abilities/inferno_dash.psd"
+ },
+ "ability_afterburn": {
+  "name": "Afterburn",
+  "icon": "file://{images}/hud/abilities/inferno_deflect.psd"
+ },
+ "ability_fire_bomb": {
+  "name": "Concussive Combustion",
+  "icon": "file://{images}/hud/abilities/inferno_bomb.psd"
+ },
+ "citadel_ability_lightning_ball": {
+  "name": "Lightning Ball",
+  "icon": "file://{images}/hud/abilities/giga_ball.psd"
+ },
+ "citadel_ability_static_charge": {
+  "name": "Static Charge",
+  "icon": "file://{images}/hud/abilities/giga_static.psd"
+ },
+ "ability_power_surge": {
+  "name": "Power Surge",
+  "icon": "file://{images}/hud/abilities/giga_chain.psd"
+ },
+ "citadel_ability_storm_cloud": {
+  "name": "Storm Cloud",
+  "icon": "file://{images}/hud/abilities/giga_storm.psd"
+ },
+ "citadel_ability_hornet_chain": {
+  "name": "Stake",
+  "icon": "file://{images}/hud/abilities/hornet/vindicta_stake.psd"
+ },
+ "citadel_ability_hornet_leap": {
+  "name": "Flight",
+  "icon": "file://{images}/hud/abilities/hornet/vindicta_flight.psd"
+ },
+ "citadel_ability_hornet_sting": {
+  "name": "Crow Familiar",
+  "icon": "file://{images}/hud/abilities/hornet/hornet_crow.psd"
+ },
+ "citadel_ability_hornet_snipe": {
+  "name": "Assassinate",
+  "icon": "file://{images}/hud/abilities/hornet/hornet_assassinate.psd"
+ },
+ "ability_blood_bomb": {
+  "name": "Essence Bomb",
+  "icon": "file://{images}/hud/abilities/spectre/blood_bomb.psd"
+ },
+ "ability_life_drain": {
+  "name": "Life Drain",
+  "icon": "file://{images}/hud/abilities/spectre/life_drain.psd"
+ },
+ "ability_blood_shards": {
+  "name": "Malice",
+  "icon": "file://{images}/hud/abilities/spectre/geist_dagger.psd"
+ },
+ "ability_health_swap": {
+  "name": "Soul Exchange",
+  "icon": "file://{images}/hud/abilities/spectre/blood_exchange.psd"
+ },
+ "citadel_ability_bull_heal": {
+  "name": "Siphon Life",
+  "icon": "file://{images}/hud/abilities/bull_drain.psd"
+ },
+ "citadel_ability_bull_charge": {
+  "name": "Shoulder Charge",
+  "icon": "file://{images}/hud/abilities/bull_charge.psd"
+ },
+ "citadel_ability_passive_beefy": {
+  "name": "Infernal Resilience",
+  "icon": "file://{images}/hud/abilities/bull_beef.psd"
+ },
+ "citadel_ability_bull_leap": {
+  "name": "Seismic Impact",
+  "icon": "file://{images}/hud/abilities/bull_jump.psd"
+ },
+ "citadel_ability_card_toss": {
+  "name": "Card Trick",
+  "icon": "file://{images}/hud/abilities/wraith_card_trick.psd"
+ },
+ "citadel_ability_projectmind": {
+  "name": "Project Mind",
+  "icon": "file://{images}/hud/abilities/wraith_teleport.psd"
+ },
+ "citadel_ability_wraith_rapidfire": {
+  "name": "Full Auto",
+  "icon": "file://{images}/hud/abilities/wraith_aura.psd"
+ },
+ "citadel_ability_psychic_lift": {
+  "name": "Telekinesis",
+  "icon": "file://{images}/hud/abilities/wraith_lift.psd"
+ },
+ "citadel_ability_shieldedsentry": {
+  "name": "Mini Turret",
+  "icon": "file://{images}/hud/abilities/engineer_turret.psd"
+ },
+ "citadel_ability_mobile_resupply": {
+  "name": "Medicinal Specter",
+  "icon": "file://{images}/hud/abilities/engineer_resupply.psd"
+ },
+ "citadel_ability_fissure_wall": {
+  "name": "Spectral Wall",
+  "icon": "file://{images}/hud/abilities/engineer_fissure_2.psd"
+ },
+ "citadel_ability_rocket_barrage": {
+  "name": "Heavy Barrage",
+  "icon": "file://{images}/hud/abilities/engineer_rockets.psd"
+ },
+ "citadel_ability_chrono_pulse_grenade": {
+  "name": "Pulse Grenade",
+  "icon": "file://{images}/hud/abilities/chrono/chrono_time_bomb.psd"
+ },
+ "citadel_ability_chrono_time_wall": {
+  "name": "Time Wall",
+  "icon": "file://{images}/hud/abilities/chrono/chrono_time_wall.psd"
+ },
+ "citadel_ability_chrono_kinetic_carbine": {
+  "name": "Kinetic Carbine",
+  "icon": "file://{images}/hud/abilities/duo/duo_attack.psd"
+ },
+ "citadel_ability_chrono_swap": {
+  "name": "Paradoxical Swap",
+  "icon": "file://{images}/hud/abilities/chrono/chrono_swap.psd"
+ },
+ "citadel_ability_stomp": {
+  "name": "Kinetic Pulse",
+  "icon": "file://{images}/hud/abilities/sumo/sumo_stomp.psd"
+ },
+ "citadel_ability_void_sphere": {
+  "name": "Quantum Entanglement",
+  "icon": "file://{images}/hud/abilities/sumo/sumo_quantum.psd"
+ },
+ "citadel_ability_nikuman": {
+  "name": "Rejuvenating Aurora",
+  "icon": "file://{images}/hud/abilities/sumo/sumo_pork_bun.psd"
+ },
+ "citadel_ability_self_vacuum": {
+  "name": "Singularity",
+  "icon": "file://{images}/hud/abilities/sumo/sumo_vacuum.psd"
+ },
+ "ability_ice_grenade": {
+  "name": "Frost Grenade",
+  "icon": "file://{images}/hud/abilities/kelvin/freezing_grenade.psd"
+ },
+ "ability_icepath": {
+  "name": "Ice Path",
+  "icon": "file://{images}/hud/abilities/kelvin/ice_path.psd"
+ },
+ "ability_icebeam": {
+  "name": "Arctic Beam",
+  "icon": "file://{images}/hud/abilities/kelvin/ice_beam.psd"
+ },
+ "ability_ice_dome": {
+  "name": "Frozen Shelter",
+  "icon": "file://{images}/hud/abilities/kelvin/frozen_shelter.psd"
+ },
+ "ability_sleep_dagger": {
+  "name": "Sleep Dagger",
+  "icon": "file://{images}/hud/abilities/haze/haze_sleep_dagger.psd"
+ },
+ "ability_smoke_bomb": {
+  "name": "Smoke Bomb",
+  "icon": "file://{images}/hud/abilities/haze/haze_smoke_bomb.psd"
+ },
+ "ability_stacking_damage": {
+  "name": "Fixation",
+  "icon": "file://{images}/hud/abilities/haze/haze_fixation.psd"
+ },
+ "ability_bullet_flurry": {
+  "name": "Bullet Dance",
+  "icon": "file://{images}/hud/abilities/haze/haze_bullet_flurry.psd"
+ },
+ "ability_explosive_barrel": {
+  "name": "Powder Keg",
+  "icon": "file://{images}/hud/abilities/astro/holliday_powder_keg.psd"
+ },
+ "ability_bounce_pad": {
+  "name": "Bounce Pad",
+  "icon": "file://{images}/hud/abilities/astro/holliday_bounce_pad.psd"
+ },
+ "ability_crackshot": {
+  "name": "Crackshot",
+  "icon": "file://{images}/hud/abilities/astro/holliday_crackshot.psd"
+ },
+ "ability_gravity_lasso": {
+  "name": "Spirit Lasso",
+  "icon": "file://{images}/hud/abilities/astro/holliday_spirit_lasso.psd"
+ },
+ "citadel_ability_uppercut": {
+  "name": "Exploding Uppercut",
+  "icon": "file://{images}/hud/abilities/bebop/bebop_uppercut.psd"
+ },
+ "citadel_ability_sticky_bomb": {
+  "name": "Sticky Bomb",
+  "icon": "file://{images}/hud/abilities/bebop/bebop_sticky_bomb.psd"
+ },
+ "citadel_ability_hook": {
+  "name": "Grapple Arm",
+  "icon": "file://{images}/hud/abilities/bebop/bebop_hook.psd"
+ },
+ "citadel_ability_bebop_laser_beam": {
+  "name": "Hyper Beam",
+  "icon": "file://{images}/hud/abilities/bebop/bebop_hyper_beam.psd"
+ },
+ "ability_nano_clustergrenade": {
+  "name": "Gloom Bombs",
+  "icon": "file://{images}/hud/abilities/nano/nano_clustergrenade.psd"
+ },
+ "ability_nano_dash": {
+  "name": "Leaping Slash",
+  "icon": "file://{images}/hud/abilities/nano/nano_dash.psd"
+ },
+ "ability_nano_catform": {
+  "name": "Ava",
+  "icon": "file://{images}/hud/abilities/nano/nano_catform.psd"
+ },
+ "ability_nano_shadow_pulse": {
+  "name": "Return to Shadows",
+  "icon": "file://{images}/hud/abilities/nano/nano_shadow_pulse.psd"
+ },
+ "ability_charged_shot": {
+  "name": "Charged Shot",
+  "icon": "file://{images}/hud/abilities/archer/archer_charged_shot.psd"
+ },
+ "ability_power_jump": {
+  "name": "Rain of Arrows",
+  "icon": "file://{images}/hud/abilities/archer/archer_power_jump.psd"
+ },
+ "ability_immobilize_trap": {
+  "name": "Spirit Snare",
+  "icon": "file://{images}/hud/abilities/archer/imobolize_trap.psd"
+ },
+ "ability_guided_arrow": {
+  "name": "Guided Owl",
+  "icon": "file://{images}/hud/abilities/archer/archer_guided_arrow.psd"
+ },
+ "ability_intimidate": {
+  "name": "Scorn",
+  "icon": "file://{images}/hud/abilities/grappler/grappler_regen.psd"
+ },
+ "ability_burrow": {
+  "name": "Burrow",
+  "icon": "file://{images}/hud/abilities/grappler/grappler_spin.psd"
+ },
+ "ability_throw_sand": {
+  "name": "Sand Blast",
+  "icon": "file://{images}/hud/abilities/grappler/grappler_throw_sand.psd"
+ },
+ "ability_ult_combo": {
+  "name": "Combo",
+  "icon": "file://{images}/hud/abilities/grappler/grappler_combo.psd"
+ },
+ "citadel_ability_shiv_dagger": {
+  "name": "Serrated Knives",
+  "icon": "file://{images}/hud/abilities/shiv/shiv_toss.psd"
+ },
+ "citadel_ability_shiv_dash": {
+  "name": "Slice and Dice",
+  "icon": "file://{images}/hud/abilities/shiv/shiv_flash.psd"
+ },
+ "citadel_ability_shiv_defer_damage": {
+  "name": "Bloodletting",
+  "icon": "file://{images}/hud/abilities/shiv/shiv_bloodletting.psd"
+ },
+ "citadel_ability_shiv_killing_blow": {
+  "name": "Killing Blow",
+  "icon": "file://{images}/hud/abilities/shiv/shiv_killing_blow.psd"
+ },
+ "citadel_ability_tengu_urn": {
+  "name": "Entangling Thorns",
+  "icon": "file://{images}/hud/abilities/tengu/tengu_storm_flask.psd"
+ },
+ "citadel_ability_tangotether": {
+  "name": "Kudzu Connection",
+  "icon": "file://{images}/hud/abilities/tengu/tengu_tether.psd"
+ },
+ "citadel_ability_tengu_stone_form": {
+  "name": "Stone Form",
+  "icon": "file://{images}/hud/abilities/tengu/tengu_stone_form.psd"
+ },
+ "citadel_ability_tengu_airlift": {
+  "name": "Air Drop",
+  "icon": "file://{images}/hud/abilities/tengu/tengu_lightning_crash.psd"
+ },
+ "citadel_ability_kali_spinning_blade": {
+  "name": "citadel_ability_kali_spinning_blade",
+  "icon": "file://{images}/hud/abilities/kali/kali_oscilloblade.psd"
+ },
+ "citadel_ability_kali_disruptive_charge": {
+  "name": "citadel_ability_kali_disruptive_charge",
+  "icon": "file://{images}/hud/abilities/kali/kali_speed_burst.psd"
+ },
+ "ability_kali_dust_storm": {
+  "name": "ability_kali_dust_storm",
+  "icon": "file://{images}/hud/abilities/kali/kali_whirling_blade.psd"
+ },
+ "ability_kali_trappers_bolo": {
+  "name": "ability_kali_trappers_bolo",
+  "icon": "file://{images}/hud/abilities/bebop/bebop_sticky_bomb.psd"
+ },
+ "ability_warden_crowd_control": {
+  "name": "Alchemical Flask",
+  "icon": "file://{images}/hud/abilities/warden/warden_crowd_control.psd"
+ },
+ "ability_warden_high_alert": {
+  "name": "Willpower",
+  "icon": "file://{images}/hud/abilities/warden/warden_high_alert.psd"
+ },
+ "ability_warden_lock_down": {
+  "name": "Binding Word",
+  "icon": "file://{images}/hud/abilities/warden/warden_lock_down.psd"
+ },
+ "ability_warden_riot_protocol": {
+  "name": "Last Stand",
+  "icon": "file://{images}/hud/abilities/warden/warden_riot_protocol.psd"
+ },
+ "citadel_ability_power_slash": {
+  "name": "Power Slash",
+  "icon": "file://{images}/hud/abilities/yamato/yamato_power_slash.psd"
+ },
+ "citadel_ability_flying_strike": {
+  "name": "Flying Slash",
+  "icon": "file://{images}/hud/abilities/yamato/yamato_flying_strike.psd"
+ },
+ "citadel_ability_healing_slash": {
+  "name": "Crimson Slash",
+  "icon": "file://{images}/hud/abilities/yamato/yamato_crimson_slash.psd"
+ },
+ "citadel_ability_infinity_slash": {
+  "name": "Shadow Transformation",
+  "icon": "file://{images}/hud/abilities/yamato/yamato_blinding_steel.psd"
+ },
+ "citadel_ability_lash_down_strike": {
+  "name": "Ground Strike",
+  "icon": "file://{images}/hud/abilities/lash/lash_death_slam.psd"
+ },
+ "citadel_ability_lash": {
+  "name": "Grapple",
+  "icon": "file://{images}/hud/abilities/lash/lash_lash.psd"
+ },
+ "ability_lash_flog": {
+  "name": "Flog",
+  "icon": "file://{images}/hud/abilities/lash/lash_flog.psd"
+ },
+ "citadel_ability_lash_ultimate": {
+  "name": "Death Slam",
+  "icon": "file://{images}/hud/abilities/lash/lash_counter_lash.psd"
+ },
+ "viscous_goo_grenade": {
+  "name": "Splatter",
+  "icon": "file://{images}/hud/abilities/viscous/viscous_goo_ball.psd"
+ },
+ "viscous_restorative_goo": {
+  "name": "The Cube",
+  "icon": "file://{images}/hud/abilities/viscous/viscous_restorative_goo.psd"
+ },
+ "viscous_telepunch": {
+  "name": "Puddle Punch",
+  "icon": "file://{images}/hud/abilities/viscous/viscous_goo_punch.psd"
+ },
+ "viscous_goo_bowling_ball": {
+  "name": "Goo Ball",
+  "icon": "file://{images}/hud/abilities/viscous/viscous_goo_sphere.psd"
+ },
+ "gunslinger_knockbackblast": {
+  "name": "gunslinger_knockbackblast",
+  "icon": "file://{images}/hud/abilities/tokamak/tokamak_hot_shot.psd"
+ },
+ "gunslinger_demonMark": {
+  "name": "Infernal Brand",
+  "icon": "file://{images}/hud/abilities/hornet/hornet_assassinate.psd"
+ },
+ "ability_gunslinger_salvo": {
+  "name": "Demontrigger Blitz",
+  "icon": "file://{images}/hud/abilities/tokamak/tokamak_hot_shot.psd"
+ },
+ "yakuza_shakedown_target": {
+  "name": "yakuza_shakedown_target",
+  "icon": "file://{images}/hud/abilities/theboss/the_boss_shakedown.psd"
+ },
+ "yakuza_kobun": {
+  "name": "yakuza_kobun",
+  "icon": "file://{images}/hud/abilities/theboss/the_boss_hired_muscle.psd"
+ },
+ "yakuza_protection_racket": {
+  "name": "yakuza_protection_racket",
+  "icon": "file://{images}/hud/abilities/theboss/the_boss_protection_racket.psd"
+ },
+ "yakuza_setting_sun": {
+  "name": "yakuza_setting_sun",
+  "icon": "file://{images}/hud/abilities/theboss/the_boss_setting_sun.psd"
+ },
+ "citadel_ability_wrecker_bouldergrenade": {
+  "name": "Wrecking Ball",
+  "icon": "file://{images}/hud/abilities/wrecker/wrecking_ball.psd"
+ },
+ "ability_wrecker_salvage": {
+  "name": "Consume",
+  "icon": "file://{images}/hud/abilities/wrecker/salvage.psd"
+ },
+ "ability_scrap_blast": {
+  "name": "Bio Blast",
+  "icon": "file://{images}/hud/abilities/wrecker/scrap_blast.psd"
+ },
+ "citadel_ability_wrecker_garbage_suck": {
+  "name": "Overload",
+  "icon": "file://{images}/hud/abilities/mirage/mirage_sunfire_cataclysm.psd"
+ },
+ "rutger_rocket": {
+  "name": "rutger_rocket",
+  "icon": "file://{images}/hud/abilities/rutger/rutger_rocket_launcher.psd"
+ },
+ "rutger_force_field": {
+  "name": "rutger_force_field",
+  "icon": "file://{images}/hud/abilities/rutger/rutger_force_field.psd"
+ },
+ "rutger_cheat_death": {
+  "name": "rutger_cheat_death",
+  "icon": "file://{images}/hud/abilities/rutger/rutger_cheat_death.psd"
+ },
+ "rutger_pulse": {
+  "name": "rutger_pulse",
+  "icon": "file://{images}/hud/abilities/rutger/rutger_pulse.psd"
+ },
+ "synth_barrage": {
+  "name": "Barrage",
+  "icon": "file://{images}/hud/abilities/synth/synth_barrage.psd"
+ },
+ "synth_plasma_flux": {
+  "name": "Flying Cloak",
+  "icon": "file://{images}/hud/abilities/synth/synth_plasma_flux.psd"
+ },
+ "synth_pulse": {
+  "name": "Enchanter's Satchel",
+  "icon": "file://{images}/hud/abilities/synth/synth_pulse.psd"
+ },
+ "synth_affliction": {
+  "name": "Affliction",
+  "icon": "file://{images}/hud/abilities/synth/synth_affliction.psd"
+ },
+ "thumper_ability_1": {
+  "name": "thumper_ability_1",
+  "icon": "file://{images}/hud/abilities/thumper/thumper_ability_1.psd"
+ },
+ "thumper_ability_2": {
+  "name": "thumper_ability_2",
+  "icon": "file://{images}/hud/abilities/thumper/thumper_ability_2.psd"
+ },
+ "thumper_ability_3": {
+  "name": "thumper_ability_3",
+  "icon": "file://{images}/hud/abilities/thumper/thumper_ability_3.psd"
+ },
+ "thumper_ability_4": {
+  "name": "thumper_ability_4",
+  "icon": "file://{images}/hud/abilities/thumper/thumper_ability_4.psd"
+ },
+ "mirage_fire_beetles": {
+  "name": "Fire Scarabs",
+  "icon": "file://{images}/hud/abilities/mirage/mirage_fire_beetles.psd"
+ },
+ "mirage_tornado": {
+  "name": "Dust Devil",
+  "icon": "file://{images}/hud/abilities/mirage/mirage_tornado.psd"
+ },
+ "mirage_sand_phantom": {
+  "name": "Djinn's Mark",
+  "icon": "file://{images}/hud/abilities/mirage/mirage_sand_phantom.psd"
+ },
+ "mirage_teleport": {
+  "name": "Traveler",
+  "icon": "file://{images}/hud/abilities/mirage/mirage_teleport.psd"
+ },
+ "cadence_ability_anthem": {
+  "name": "cadence_ability_anthem",
+  "icon": "file://{images}/hud/abilities/cadence/cadence_ability_1.psd"
+ },
+ "cadence_ability_silencecontraptions": {
+  "name": "cadence_ability_silencecontraptions",
+  "icon": "file://{images}/hud/abilities/cadence/cadence_ability_2.psd"
+ },
+ "cadence_ability_lullaby": {
+  "name": "cadence_ability_lullaby",
+  "icon": "file://{images}/hud/abilities/cadence/cadence_ability_3.psd"
+ },
+ "cadence_ability_crescendo": {
+  "name": "cadence_ability_crescendo",
+  "icon": "file://{images}/hud/abilities/cadence/cadence_ability_4.psd"
+ },
+ "ability_charged_bomb": {
+  "name": "ability_charged_bomb",
+  "icon": "file://{images}/hud/abilities/bebop/bebop_sticky_bomb.psd"
+ },
+ "ability_bomber_ability02": {
+  "name": "ability_bomber_ability02",
+  "icon": "file://{images}/hud/abilities/nano/nano_roller_bomb.psd"
+ },
+ "ability_bomber_ability03": {
+  "name": "ability_bomber_ability03",
+  "icon": "file://{images}/hud/abilities/nano/nano_roller_bomb.psd"
+ },
+ "ability_bomber_ult": {
+  "name": "ability_bomber_ult",
+  "icon": "file://{images}/hud/abilities/nano/nano_tunnel_vision.psd"
+ },
+ "ability_shieldguy_ability01": {
+  "name": "ability_shieldguy_ability01",
+  "icon": "file://{images}/hud/abilities/nano/nano_roller_bomb.psd"
+ },
+ "ability_shieldguy_ability02": {
+  "name": "ability_shieldguy_ability02",
+  "icon": "file://{images}/hud/abilities/nano/nano_roller_bomb.psd"
+ },
+ "ability_shieldguy_ability03": {
+  "name": "ability_shieldguy_ability03",
+  "icon": "file://{images}/hud/abilities/nano/nano_roller_bomb.psd"
+ },
+ "ability_shieldguy_ult": {
+  "name": "ability_shieldguy_ult",
+  "icon": "file://{images}/hud/abilities/nano/nano_tunnel_vision.psd"
+ },
+ "ability_viper_debuffdagger": {
+  "name": "Screwjab Dagger",
+  "icon": "file://{images}/hud/abilities/viper/viper_debuffdagger.psd"
+ },
+ "ability_viper_venom": {
+  "name": "Lethal Venom",
+  "icon": "file://{images}/hud/abilities/viper/viper_venom.psd"
+ },
+ "ability_viper_snakedash": {
+  "name": "Slither",
+  "icon": "file://{images}/hud/abilities/viper/viper_snakedash.psd"
+ },
+ "ability_viper_petrifybola": {
+  "name": "Petrifying Bola",
+  "icon": "file://{images}/hud/abilities/viper/viper_petrifybola.psd"
+ },
+ "citadel_ability_vandal_surge": {
+  "name": "citadel_ability_vandal_surge",
+  "icon": "file://{images}/hud/abilities/wraith_lift.psd"
+ },
+ "ability_vandal_pillar": {
+  "name": "ability_vandal_pillar",
+  "icon": "file://{images}/hud/abilities/tokamak/tokamak_blinding_radiance.psd"
+ },
+ "ability_haunt": {
+  "name": "ability_haunt",
+  "icon": "file://{images}/hud/abilities/inferno_deflect.psd"
+ },
+ "citadel_ability_vandal_overflow": {
+  "name": "citadel_ability_vandal_overflow",
+  "icon": "file://{images}/hud/abilities/wraith_lift.psd"
+ },
+ "ability_magician_magicbolt": {
+  "name": "Vexing Bolt",
+  "icon": "file://{images}/hud/abilities/magician/magician_magicbolt.psd"
+ },
+ "ability_magician_cloneturret": {
+  "name": "Spectral Assistant",
+  "icon": "file://{images}/hud/abilities/magician/magician_cloneturret.psd"
+ },
+ "ability_magician_animalhexarea": {
+  "name": "Rabbit Hex",
+  "icon": "file://{images}/hud/abilities/magician/magician_animalcurse.psd"
+ },
+ "ability_magician_copyult": {
+  "name": "Audience Participation",
+  "icon": "file://{images}/hud/abilities/magician/magician_copyult.psd"
+ },
+ "ability_trapper_poisonjar": {
+  "name": "Bottled Phantasmicide",
+  "icon": "file://{images}/hud/abilities/trapper/trapper_poison_jar.psd"
+ },
+ "ability_trapper_webwall": {
+  "name": "Silktrap",
+  "icon": "file://{images}/hud/abilities/trapper/trapper_web_wall.psd"
+ },
+ "ability_trapper_spidershield": {
+  "name": "Pest Barrier",
+  "icon": "file://{images}/hud/abilities/trapper/trapper_spider_shield.psd"
+ },
+ "ability_trapper_spiderwave": {
+  "name": "Crawling Plague",
+  "icon": "file://{images}/hud/abilities/trapper/trapper_spider_wave.psd"
+ },
+ "operative_blindside": {
+  "name": "Blindside",
+  "icon": "file://{images}/hud/abilities/operative/operative_blindside.psd"
+ },
+ "operative_umbrella_maneuver": {
+  "name": "Umbrella Maneuver",
+  "icon": "file://{images}/upgrades/mods_utility/springy_boots.psd"
+ },
+ "operative_revelation": {
+  "name": "Revelation",
+  "icon": "file://{images}/hud/abilities/sumo/sumo_pork_bun.psd"
+ },
+ "ability_vampirebat_steallife": {
+  "name": "Rake",
+  "icon": "file://{images}/hud/abilities/vampirebat/vampirebat_rake.psd"
+ },
+ "ability_vampirebat_batblink": {
+  "name": "Sanguine Retreat",
+  "icon": "file://{images}/hud/abilities/vampirebat/vampirebat_sanguine_retreat.psd"
+ },
+ "ability_vampirebat_lovebites": {
+  "name": "Love Bites",
+  "icon": "file://{images}/hud/abilities/vampirebat/vampirebat_love_bites.psd"
+ },
+ "ability_vampirebat_batswarm": {
+  "name": "Nox Nostra",
+  "icon": "file://{images}/hud/abilities/vampirebat/vampirebat_nox_nostra.psd"
+ },
+ "drifter_blood_blast": {
+  "name": "Rend",
+  "icon": "file://{images}/hud/abilities/drifter/drifter_claw.psd"
+ },
+ "drifter_shadow_mark": {
+  "name": "Stalker's Mark",
+  "icon": "file://{images}/hud/abilities/drifter/drifter_stalkersmark.psd"
+ },
+ "ability_drifter_hunger": {
+  "name": "Bloodscent",
+  "icon": "file://{images}/hud/abilities/drifter/drifter_thehunger.psd"
+ },
+ "drifter_darkness": {
+  "name": "Eternal Night",
+  "icon": "file://{images}/hud/abilities/drifter/darkness.psd"
+ },
+ "ability_priest_flashbang": {
+  "name": "Consecrating Grenade",
+  "icon": "file://{images}/hud/abilities/priest/priest_grenade.psd"
+ },
+ "ability_priest_knockback": {
+  "name": "Gutshot",
+  "icon": "file://{images}/hud/abilities/priest/priest_shotgun.psd"
+ },
+ "ability_priest_beartrap": {
+  "name": "Hex-Lined Snap Trap",
+  "icon": "file://{images}/hud/abilities/priest/priest_trap.psd"
+ },
+ "ability_priest_weaponswap": {
+  "name": "Ira Domini",
+  "icon": "file://{images}/hud/abilities/priest/priest_crossbow.psd"
+ },
+ "ability_frank_shocktarget2": {
+  "name": "Pain Battery",
+  "icon": "file://{images}/hud/abilities/frank/frank_pain_battery.psd"
+ },
+ "ability_frank_selfzap": {
+  "name": "Jumpstart",
+  "icon": "file://{images}/hud/abilities/frank/frank_jump_start.psd"
+ },
+ "ability_frank_painaura": {
+  "name": "Aura of Suffering",
+  "icon": "file://{images}/hud/abilities/frank/frank_aura_of_suffering.psd"
+ },
+ "ability_frank_revive": {
+  "name": "Shocking Reanimation",
+  "icon": "file://{images}/hud/abilities/frank/frank_shocking_reanimation.psd"
+ },
+ "ability_bookworm_dragonfire": {
+  "name": "Bookwyrm",
+  "icon": "file://{images}/hud/abilities/bookworm/bookworm_dragon.psd"
+ },
+ "ability_bookworm_knightbarrier": {
+  "name": "Plot Armor",
+  "icon": "file://{images}/hud/abilities/bookworm/bookworm_defendandfight.psd"
+ },
+ "ability_bookworm_aoemagic": {
+  "name": "Captivating Read",
+  "icon": "file://{images}/hud/abilities/bookworm/bookworm_blindinglight.psd"
+ },
+ "ability_bookworm_knightcharge": {
+  "name": "Rallying Charge",
+  "icon": "file://{images}/hud/abilities/bookworm/bookworm_charge.psd"
+ },
+ "ability_boho_skipgrenade": {
+  "name": "ability_boho_skipgrenade",
+  "icon": "file://{images}/hud/abilities/astro/bounce_pad.psd"
+ },
+ "ability_boho_ability02": {
+  "name": "ability_boho_ability02",
+  "icon": "file://{images}/hud/abilities/nano/nano_roller_bomb.psd"
+ },
+ "ability_boho_ability03": {
+  "name": "ability_boho_ability03",
+  "icon": "file://{images}/hud/abilities/nano/nano_roller_bomb.psd"
+ },
+ "ability_boho_ridebroom": {
+  "name": "ability_boho_ridebroom",
+  "icon": "file://{images}/hud/abilities/hornet/vindicta_flight.psd"
+ },
+ "ability_doorman_bomb": {
+  "name": "Call Bell",
+  "icon": "file://{images}/hud/abilities/doorman/doorman_bell.psd"
+ },
+ "ability_doorman_doorway": {
+  "name": "Doorway",
+  "icon": "file://{images}/hud/abilities/doorman/doorman_doorway.psd"
+ },
+ "ability_doorman_luggage_cart": {
+  "name": "Luggage Cart",
+  "icon": "file://{images}/hud/abilities/doorman/doorman_luggagetrolley.psd"
+ },
+ "ability_doorman_hotel": {
+  "name": "Hotel Guest",
+  "icon": "file://{images}/hud/abilities/doorman/doorman_elevator.psd"
+ },
+ "ability_skyrunner_swingline": {
+  "name": "Lifethread",
+  "icon": "file://{images}/hud/abilities/lash/lash_flog.psd"
+ },
+ "ability_skyrunner_magic_beam": {
+  "name": "ability_skyrunner_magic_beam",
+  "icon": "file://{images}/hud/abilities/kelvin/freezing_grenade.psd"
+ },
+ "ability_skyrunner_flakshot": {
+  "name": "Flakshot",
+  "icon": "file://{images}/upgrades/mods_weapon/ricochet.psd"
+ },
+ "ability_swan_featherboomerang": {
+  "name": "ability_swan_featherboomerang",
+  "icon": "file://{images}/hud/abilities/mirage/mirage_fire_beetles.psd"
+ },
+ "ability_swan_leap": {
+  "name": "Jeté",
+  "icon": "file://{images}/hud/abilities/bull_jump.psd"
+ },
+ "ability_swan_acrobat": {
+  "name": "Acrobat",
+  "icon": "file://{images}/hud/abilities/kelvin/ice_path.psd"
+ },
+ "ability_swan_ult": {
+  "name": "ability_swan_ult",
+  "icon": "file://{images}/hud/abilities/nano/nano_tunnel_vision.psd"
+ },
+ "ability_punkgoat_ult": {
+  "name": "Bashdown",
+  "icon": "file://{images}/hud/abilities/punkgoat/goat_sigilslam.psd"
+ },
+ "ability_punkgoat_goatflip": {
+  "name": "Rising Ram",
+  "icon": "file://{images}/hud/abilities/punkgoat/goat_risingram.psd"
+ },
+ "ability_punkgoat_blasted": {
+  "name": "Blasted",
+  "icon": "file://{images}/hud/abilities/punkgoat/goat_blasted.psd"
+ },
+ "ability_punkgoat_tether": {
+  "name": "Chain Gang",
+  "icon": "file://{images}/hud/abilities/punkgoat/goat_chaingang.psd"
+ },
+ "ability_druid_leech_seed": {
+  "name": "ability_druid_leech_seed",
+  "icon": "file://{images}/hud/abilities/nano/nano_roller_bomb.psd"
+ },
+ "ability_druid_helicopter_seeds": {
+  "name": "ability_druid_helicopter_seeds",
+  "icon": "file://{images}/hud/abilities/nano/nano_roller_bomb.psd"
+ },
+ "ability_druid_ult": {
+  "name": "ability_druid_ult",
+  "icon": "file://{images}/hud/abilities/nano/nano_tunnel_vision.psd"
+ },
+ "ability_graf_ability01": {
+  "name": "ability_graf_ability01",
+  "icon": "file://{images}/hud/abilities/nano/nano_roller_bomb.psd"
+ },
+ "ability_graf_ability02": {
+  "name": "ability_graf_ability02",
+  "icon": "file://{images}/hud/abilities/nano/nano_roller_bomb.psd"
+ },
+ "ability_graf_ability03": {
+  "name": "ability_graf_ability03",
+  "icon": "file://{images}/hud/abilities/nano/nano_roller_bomb.psd"
+ },
+ "ability_graf_ult": {
+  "name": "ability_graf_ult",
+  "icon": "file://{images}/hud/abilities/nano/nano_tunnel_vision.psd"
+ },
+ "ability_fortuna_ability01": {
+  "name": "ability_fortuna_ability01",
+  "icon": "file://{images}/hud/abilities/nano/nano_roller_bomb.psd"
+ },
+ "ability_fortuna_ability02": {
+  "name": "ability_fortuna_ability02",
+  "icon": "file://{images}/hud/abilities/nano/nano_roller_bomb.psd"
+ },
+ "ability_fortuna_ability03": {
+  "name": "ability_fortuna_ability03",
+  "icon": "file://{images}/hud/abilities/nano/nano_roller_bomb.psd"
+ },
+ "ability_fortuna_ult": {
+  "name": "ability_fortuna_ult",
+  "icon": "file://{images}/hud/abilities/nano/nano_tunnel_vision.psd"
+ },
+ "ability_necro_hauntingskull": {
+  "name": "Jar of Dead",
+  "icon": "file://{images}/hud/abilities/necro/necro_skull.psd"
+ },
+ "ability_necro_zombiewall": {
+  "name": "Grasping Hands",
+  "icon": "file://{images}/hud/abilities/necro/necro_hands.psd"
+ },
+ "ability_necro_fear": {
+  "name": "Essence Theft",
+  "icon": "file://{images}/hud/abilities/necro/necro_siphon.psd"
+ },
+ "ability_necro_gravestone": {
+  "name": "Borrowed Decree",
+  "icon": "file://{images}/hud/abilities/necro/necro_gravestone.psd"
+ },
+ "ability_fencer_throwblade": {
+  "name": "Disengaging Sigil",
+  "icon": "file://{images}/hud/abilities/fencer/fencer_sigil.psd"
+ },
+ "ability_fencer_riposte": {
+  "name": "Riposte",
+  "icon": "file://{images}/hud/abilities/fencer/fencer_riposte.psd"
+ },
+ "ability_fencer_lunge": {
+  "name": "Flawless Advance",
+  "icon": "file://{images}/hud/abilities/fencer/fencer_lungingstab.psd"
+ },
+ "ability_fencer_ultimate": {
+  "name": "Itani Lo Sahn",
+  "icon": "file://{images}/hud/abilities/fencer/fencer_ult.psd"
+ },
+ "ability_deadpack_chargeblast": {
+  "name": "Strix Salvo",
+  "icon": "file://{images}/hud/abilities/deadpack/deadpack_salvo.psd"
+ },
+ "ability_deadpack_rocketeer": {
+  "name": "Chimera Mk1",
+  "icon": "file://{images}/hud/abilities/deadpack/deadpack_chimera.psd"
+ },
+ "ability_deadpack_flamethrower": {
+  "name": "Jettison Fuel",
+  "icon": "file://{images}/hud/abilities/deadpack/deadpack_thermalmass.psd"
+ },
+ "ability_deadpack_ultimate": {
+  "name": "Close The Deal",
+  "icon": "file://{images}/hud/abilities/deadpack/deadpack_flight.psd"
+ },
+ "ability_familiar_ability02": {
+  "name": "Pillow Toss",
+  "icon": "file://{images}/hud/abilities/familiar/familiar_pillow.psd"
+ },
+ "ability_familiar_attach": {
+  "name": "Tag Along",
+  "icon": "file://{images}/hud/abilities/familiar/familiar_tag_along.psd"
+ },
+ "ability_familiar_helpinghands": {
+  "name": "Lil Helpers",
+  "icon": "file://{images}/hud/abilities/familiar/familiar_helpers.psd"
+ },
+ "ability_familiar_ability01": {
+  "name": "Naptime",
+  "icon": "file://{images}/hud/abilities/familiar/familiar_sleep.psd"
+ },
+ "ability_werewolf_unloadgun": {
+  "name": "Slam Fire",
+  "icon": "file://{images}/hud/abilities/werewolf/werewolf_slamfire.psd"
+ },
+ "ability_werewolf_kickflip": {
+  "name": "Boot Kick",
+  "icon": "file://{images}/hud/abilities/werewolf/werewolf_jumpback.psd"
+ },
+ "ability_werewolf_netshot": {
+  "name": "Entangling Bola",
+  "icon": "file://{images}/hud/abilities/werewolf/werewolf_bola.psd"
+ },
+ "ability_werewolf_transformation": {
+  "name": "Lycan Curse",
+  "icon": "file://{images}/hud/abilities/werewolf/werewolf_lycancurse.psd"
+ },
+ "ability_unicorn_radiantblast": {
+  "name": "Light Eater",
+  "icon": "file://{images}/hud/abilities/unicorn/unicorn_flare.psd"
+ },
+ "ability_unicorn_prismaticguard": {
+  "name": "Dazzling Trick",
+  "icon": "file://{images}/hud/abilities/unicorn/unicorn_shield.psd"
+ },
+ "ability_unicorn_luminousstrike": {
+  "name": "Radiant Daggers",
+  "icon": "file://{images}/hud/abilities/unicorn/unicorn_luminousflux.psd"
+ },
+ "ability_unicorn_dazzlingorb": {
+  "name": "Shining Wonder",
+  "icon": "file://{images}/hud/abilities/unicorn/unicorn_orb.psd"
+ },
+ "ability_opera_ability01": {
+  "name": "ability_opera_ability01",
+  "icon": "file://{images}/hud/abilities/nano/nano_roller_bomb.psd"
+ },
+ "ability_opera_ability02": {
+  "name": "ability_opera_ability02",
+  "icon": "file://{images}/hud/abilities/nano/nano_roller_bomb.psd"
+ },
+ "ability_opera_ability03": {
+  "name": "ability_opera_ability03",
+  "icon": "file://{images}/hud/abilities/nano/nano_roller_bomb.psd"
+ },
+ "ability_opera_ult": {
+  "name": "ability_opera_ult",
+  "icon": "file://{images}/hud/abilities/nano/nano_tunnel_vision.psd"
+ },
+ "ability_ratking_scrap_grenade": {
+  "name": "Scrap Grenade",
+  "icon": "file://{images}/hud/abilities/ratking/ratking_grenade.psd"
+ },
+ "ability_ratking_ratnibble": {
+  "name": "Rat Swarm",
+  "icon": "file://{images}/hud/abilities/ratking/ratking_swarm.psd"
+ },
+ "ability_ratking_ratarmor": {
+  "name": "Royal Pestments",
+  "icon": "file://{images}/hud/abilities/ratking/ratking_shield.psd"
+ },
+ "ability_ratking_standard_bearer": {
+  "name": "Rule, Ratannia!",
+  "icon": "file://{images}/hud/abilities/ratking/ratking_flag.psd"
+ },
+ "ability_chessmaster_throwbishop": {
+  "name": "Setup Bishop",
+  "icon": "file://{images}/hud/abilities/chess/chessmaster_bishop.psd"
+ },
+ "ability_chessmaster_knightbuff": {
+  "name": "Kingside Knight",
+  "icon": "file://{images}/hud/abilities/chess/chessmaster_knight.psd"
+ },
+ "ability_chessmaster_forkpiece": {
+  "name": "Rook Battery",
+  "icon": "file://{images}/hud/abilities/chess/chessmaster_rook.psd"
+ },
+ "ability_chessmaster_queen": {
+  "name": "Develop Queen",
+  "icon": "file://{images}/hud/abilities/chess/chessmaster_queen.psd"
+ },
+ "ability_artist_homingbrush": {
+  "name": "Living Ink",
+  "icon": "file://{images}/hud/abilities/artist/artist_livingink.psd"
+ },
+ "ability_artist_rollingprojectile": {
+  "name": "Flow State",
+  "icon": "file://{images}/hud/abilities/artist/artist_brush.psd"
+ },
+ "ability_artist_tether": {
+  "name": "Still Life",
+  "icon": "file://{images}/hud/abilities/artist/artist_portrait.psd"
+ },
+ "ability_artist_bamboogrove": {
+  "name": "Abstract Landscape",
+  "icon": "file://{images}/hud/abilities/artist/artist_landscape.psd"
+ },
+ "ability_nurse_leech_therapy": {
+  "name": "Leech Therapy",
+  "icon": "file://{images}/hud/abilities/nurse/leech.psd"
+ },
+ "ability_nurse_adrenaline_rush": {
+  "name": "Wretched Vapors",
+  "icon": "file://{images}/hud/abilities/nurse/nurse_vapors.psd"
+ },
+ "ability_nurse_healing_needles": {
+  "name": "Healing Needles",
+  "icon": "file://{images}/hud/abilities/nurse/needle.psd"
+ },
+ "ability_nurse_fear": {
+  "name": "Lurking Terrors",
+  "icon": "file://{images}/hud/abilities/nurse/medicine_bag.psd"
+ },
+ "ability_baba_bubbling_brew": {
+  "name": "Threadsap",
+  "icon": "file://{images}/hud/abilities/baba/threadsap.psd"
+ },
+ "ability_baba_bench_run": {
+  "name": "Granny Long Legs",
+  "icon": "file://{images}/hud/abilities/baba/strafing_run.psd"
+ },
+ "ability_baba_hexing_brew": {
+  "name": "Baba's Brew",
+  "icon": "file://{images}/hud/abilities/baba/teapot_brew.psd"
+ },
+ "ability_baba_ultimate_2": {
+  "name": "Feed The Birds",
+  "icon": "file://{images}/hud/abilities/baba/pigeon_launcher.psd"
+ }
+}

@@ -1,0 +1,28 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <EnableDynamicLoading>true</EnableDynamicLoading>
+    <Version>1.0.0</Version>
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+    <!-- Where Deadworks is installed. Override with: dotnet build -p:DeadworksManaged="D:\...\Deadlock\game\bin\win64\managed" -->
+    <DeadworksManaged Condition="'$(DeadworksManaged)' == ''">C:\Program Files (x86)\Steam\steamapps\common\Deadlock\game\bin\win64\managed</DeadworksManaged>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <!-- Not copied next to the plugin: Deadworks would try to load every DLL in plugins/ as a plugin. -->
+    <Reference Include="DeadworksManaged.Api" HintPath="$(DeadworksManaged)/DeadworksManaged.Api.dll" Private="false" />
+    <Reference Include="Google.Protobuf" HintPath="$(DeadworksManaged)/Google.Protobuf.dll" Private="false" />
+    <EmbeddedResource Include="Data/*.json" LogicalName="%(Filename)%(Extension)" />
+    <InternalsVisibleTo Include="ItemRoulette.Tests" />
+    <InternalsVisibleTo Include="DeadworksManaged.Tests" /> <!-- the preview -->
+  </ItemGroup>
+
+  <!-- dotnet build -t:Deploy copies the plugin into the running server, which hot-reloads it. -->
+  <Target Name="Deploy" DependsOnTargets="Build">
+    <Copy SourceFiles="$(TargetPath)" DestinationFolder="$(DeadworksManaged)/plugins" />
+  </Target>
+
+</Project>

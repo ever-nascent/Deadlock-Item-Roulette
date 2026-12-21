@@ -31,7 +31,7 @@ const items = await Promise.all(pool.map(async i => {
 }));
 
 // Shop UI art: the catalog art dl-shop-panel uses (tabs, card backers, backgrounds), soul/corrupted icons, fonts.
-const UI = /^(images\/shop\/catalog\/(cards\/)?[^/]+\.png|icons\/.*corrupt[^/]*\.svg|icons\/(hud\/icons\/icon_souls?|shop\/souls_backer|shop\/tier_corner_cap)\.svg|fonts\/(retaildemo|radiance)-[^/]+\.otf)$/i;
+const UI = /^(images\/shop\/catalog\/(cards\/)?[^/]+\.png|images\/shop\/corrupted_items\/item_frame_corrupted(_active)?\.png|icons\/.*corrupt[^/]*\.svg|icons\/(hud\/icons\/icon_souls?|shop\/souls_backer|shop\/tier_corner_cap)\.svg|fonts\/(retaildemo|radiance)-[^/]+\.otf)$/i;
 const urls = v => typeof v === 'string' ? [v] : Object.values(v ?? {}).flatMap(urls);
 const index = (await Promise.all(['images', 'icons', 'fonts'].map(async e =>
   urls(await (await fetch(`https://api.deadlock-api.com/v1/assets/${e}`)).json())))).flat();
