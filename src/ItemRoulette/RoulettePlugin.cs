@@ -8,7 +8,7 @@ namespace ItemRoulette;
 public sealed class RoulettePlugin : DeadworksPluginBase, IStage
 {
     private const double TickSeconds = 0.25;
-    private const string Admin = "roulette.admin";
+    private const string Admin = "itemroulette.admin";
 
     /// <summary>Everything the client can send that gets or removes an item without the machine.</summary>
     private static readonly HashSet<string> BuyCommands = new(StringComparer.OrdinalIgnoreCase)

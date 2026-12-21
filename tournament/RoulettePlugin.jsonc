@@ -1,0 +1,19 @@
+// The rules every lobby plays by. ./lobbies.sh rules copies this file to all of them. Each setting is explained in the main README.
+{
+  "Enabled": true,
+  "ReplaceShop": true,
+  "BlockNormalBuying": true,
+  "BlockSelling": true,
+  "RequireShop": true,
+  "CorruptedChance": 0.01,
+  "ForceCorrupted": false,
+  "AllowScrap": true,
+  "SpinSeconds": 4,
+  "FastSpinSeconds": 0.9,
+  "ChooseSeconds": 20,
+  "BaseItemSlots": 9,
+  "MaxActiveItems": 4,
+  "AnnounceCorrupted": true,
+  "Sounds": true,
+  "LogSpins": true
+}

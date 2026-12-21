@@ -64,19 +64,29 @@ Deadlock's in-game UI is Valve Panorama. Browser web components (such as @deadlo
 
 
 
-\## UNVERIFIED (test each one before relying on it)
+## What was UNVERIFIED (December 2026)
 
-1\. Does `SetCurrency(EGold, ...)` change only the spendable balance? Check that net worth and level do not drop after a spin. Does `EGold` cover both secured and unsecured souls?
+Settled from the Deadworks source and docs:
 
-2\. Is there any hook or override to block selling? None is documented. Look in the Deadworks GitHub repo for sell/purchase events. Fallback: poll each player's `Abilities` and detect a roulette item disappearing.
+2. Selling: `OnClientConCommand` refuses the client's sell and buy commands, and `OnModifyCurrency` refuses souls from `EItemSale` as a second lock.
 
-3\. Can a plugin grant a \*\*Corrupted\*\* item? Check the Deadworks abilities database (deadworks.net/db/abilities) and the item data for corrupted class names. The game's Broker trades high-tier items for Corrupted versions, each with a random drawback per match.
+3. Corrupted: `pawn.AddItem(name, enhanced, corrupted)`; `UpgradeFlags.Corrupted` on the result confirms it. Only tier 3 and 4 items have a Corrupted version, so 1% can't apply at 800 and 1,600.
 
-4\. Which game image path serves item icons to a Panorama panel, so the mod can use the game's own art without bundling copies. (Hero portraits come from game data, e.g. `Heroes.X.GetHeroData()?.IconImageSmall`.)
+4. Icons: `file://{images}/...psd` paths from the item data; all 156 were found in the game's own files. No VPK or addon is needed, so the page is built from the server and players only need the Deadworks launcher.
 
-5\. Does `AddItem` refuse when inventory slots are full? What happens with active items (max 4)?
+5. Full slots: `AddItem` returns null when the item is owned, disabled, or there is no free slot.
 
-6\. Does the cost/tier in the item data match what `AddItem` accepts (some items have component discounts when bought normally; roulette items are charged the flat tier price)?
+6. Prices: all 156 items cost exactly 800, 1,600, 3,200 or 6,400.
+
+Still needs a live server (`/roulette_selftest` checks the first two; the rest by hand, see README.md):
+
+- Net worth and level after paying (#1). Souls are taken with `ModifyCurrency(EItemPurchase)`, the path a normal purchase takes.
+
+- Whether the item limit (9 plus flex slots) matches what the game accepts.
+
+- Whether `m_bHasShopOpen` and ForceShopClosed swap the shop for the machine cleanly.
+
+- Whether sounds play, and how fonts and dashed borders look in the real game.
 
 
 
@@ -96,7 +106,17 @@ Deadlock's in-game UI is Valve Panorama. Browser web components (such as @deadlo
 
 \## Panel layout (from the approved mockup)
 
+The page now follows `mockup.html` and `mockups/`, which replaced this first description:
+
 A 1280x760 screen. Header: "ROULETTE SHOP" and the player's soul balance. Left column: category tabs (Weapon orange `#f0993a`, Vitality green `#7ccb64`, Spirit purple `#b384f0`) and a 2x2 grid of price buttons. Center: a 5-card reel with a pointer (the middle card is the one that lands), a result card ("YOU GOT", item name, category and price, a red CORRUPTED line when it rolls), and a big SPIN button that reads "NOT ENOUGH SOULS" when the player can't afford it. Right column: the scrollable item pool for the current category and price, with the landed item highlighted. Footer notes: selling disabled, 1% corrupted. Dark background `#0d0f12`, amber accent `#e9b44c`. A clickable version lives at https://claude.ai/artifact/HCPzgg4EaPievmvRJBWaLF (private to the user's account).
+
+
+
+## Where it stands
+
+Done, with tests (`tests/`, `preview/check.mjs`): checkpoints 0 and 2 to 6 below, as far as they go without the game. The plugin also loads in Deadworks' own plugin loader.
+
+Not done: anything on a live server, which is the rest of checkpoints 1 to 5 and all of 7. Start with "First run on a real server" in README.md.
 
 
 
