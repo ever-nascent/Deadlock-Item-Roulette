@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<title>Item Roulette preview</title>
+<style>
+@font-face { font-family: "Retail Demo"; font-weight: 600; src: url(ui/fonts/retaildemo-semibold.otf); }
+@font-face { font-family: "Retail Demo"; font-weight: 700; src: url(ui/fonts/retaildemo-bold.otf); }
+@font-face { font-family: Radiance; font-weight: 600; src: url(ui/fonts/radiance-semibold.otf); }
+@font-face { font-family: Radiance; font-weight: 700; src: url(ui/fonts/radiance-bold.otf); }
+html, body { margin: 0; height: 100%; overflow: hidden; background: #3d4a4f linear-gradient(#5b6d73, #2a3033); }
+#hud { position: absolute; left: 0; top: 0; transform-origin: 0 0; }
+</style>
+<div id="hud"></div>
+<script src="panorama.js"></script>
+<script>
+(async () => {
+  await Panorama.ready();
+  await fetch('/start' + location.search);
+  const s = document.createElement('script');
+  s.src = 'dw_bootstrap.js';
+  s.onload = () => Panorama.listen();
+  document.body.append(s);
+})();
+</script>
+</html>

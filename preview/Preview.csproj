@@ -1,0 +1,21 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net10.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <!-- Deadworks opens the inside of its UI channel to an assembly with this name, which is how the preview can stand in
+         for the server's network layer. -->
+    <AssemblyName>DeadworksManaged.Tests</AssemblyName>
+    <RootNamespace>ItemRoulette.Preview</RootNamespace>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Compile Include="../tests/ItemRoulette.Tests/FakePlayer.cs" />
+    <ProjectReference Include="../src/ItemRoulette/ItemRoulette.csproj" />
+    <Reference Include="DeadworksManaged.Api" HintPath="$(DeadworksManaged)/DeadworksManaged.Api.dll" />
+    <Reference Include="Google.Protobuf" HintPath="$(DeadworksManaged)/Google.Protobuf.dll" />
+  </ItemGroup>
+
+</Project>

@@ -9,11 +9,12 @@ namespace ItemRoulette;
 /// </summary>
 internal static class Layout
 {
-    public const int GridW = 756, GridH = 252;
+    public const int GridX = 18, GridY = 46, GridW = 756, GridH = 252;
 
     // ---- the page itself, sent once when the shop opens ----
 
-    public static UINode Page(Category cat, RouletteConfig cfg)
+    /// <summary>The left side and the empty places the rest goes into: "reels", "pools" and "side".</summary>
+    public static UINode Page(Category cat)
     {
         var p = Of(cat);
         var tabs = UI.Vertical().At(8, 24).Size(84, 420);
@@ -29,19 +30,25 @@ internal static class Layout
                 Text("ITEMS OF CHANCE · BOUGHT, NEVER SOLD", 12, p.Accent, "motto", 3).WithStyles(("horizontal-align", "center"), ("margin-top", "50px"))),
             Step(1, "PICK A DEPARTMENT"), Step(2, "PICK A PRICE"), Step(3, "SPIN — KEEP WHAT LANDS"),
             Box(28, 98, 792, 288, "reels"),
+            // the window the winner stops in; outside the reel so it can flash without being rebuilt
+            Box(344, 122, 160, 240, "frame").Border(4, Black).Round("11px").WithTransition("border-color", "0.18s", "ease-out").WithTransition("pre-transform-scale2d", "0.18s", "ease-out"),
             Box(28, 426, 792, 312, "pools"),
+            Box(0, 0, 10, 10, "ring").Border(4, Mint).Round("7px").WithStyle("visibility", "collapse"),
             Prices(),
-            Slip(cfg),
-            SpinButton(p),
-            SmallButton(844, "fast", "fast"),
-            SmallButton(1010, "scrapMode", "scrapmode").WithStyle("visibility", cfg.AllowScrap ? "visible" : "collapse"));
+            Box(844, 14, 324, 724, "side"));
 
-        var stage = UI.Container("stage").Size(1280, 760).Center().WithStyles(("opacity", "0"), ("transform", "translateY(36px)")).Add(tabs, page,
+        var stage = UI.Container("stage").Size(1280, 760).Center().WithStyles(("ui-scale", "112%"), ("opacity", "0"), ("transform", "translateY(36px)")).Add(tabs, page,
             UI.Button("close", "×", "close").At(1234, -8).Size(46, 46).Fill(Black).Border(2, Cream).Round("23px")
                 .WithTextStyles(("color", Cream), ("font-size", "32px"), ("font-weight", "bold"), ("horizontal-align", "center"), ("vertical-align", "center"), ("font-family", Heading))
                 .WithHoverStyle("background-color", Red));
         return UI.Container("dim").WithStyles(("width", "100%"), ("height", "100%"), ("background-color", "#000000a8")).Add(stage);
     }
+
+    public static UINode Side(Category cat, RouletteConfig cfg, UINode result) => Box(0, 0, 324, 724).Add(
+        Slip(cfg, result),
+        SpinButton(Of(cat)),
+        SmallButton(0, "fast", "fast"),
+        SmallButton(166, "scrapMode", "scrapmode").WithStyle("visibility", cfg.AllowScrap ? "visible" : "collapse"));
 
     private static UIButton Tab(Category c, bool on) =>
         UI.Button("tab" + (int)c, "").OnClick("dept", ((int)c).ToString()).Size(84, TabHeight(on)).WithStyles(("margin-bottom", "8px"), ("overflow", "clip"))
@@ -78,10 +85,10 @@ internal static class Layout
 
     // ---- right-hand side: the sales slip, the button, two switches ----
 
-    private static UIContainer Slip(RouletteConfig cfg)
+    private static UIContainer Slip(RouletteConfig cfg, UINode result)
     {
         string odds = cfg.ForceCorrupted ? "Testing: every 3,200 and 6,400 item is Corrupted" : $"{cfg.CorruptedChance * 100:0.##}% of 3,200 and 6,400 spins come back Corrupted";
-        return Box(844, 14, 324, 568).WithStyles(("transform", "rotateZ(1.1deg)"), ("background-color", Paper), ("box-shadow", "0px 5px 12px #00000090"),
+        return Box(0, 0, 324, 568).WithStyles(("transform", "rotateZ(1.1deg)"), ("background-color", Paper), ("box-shadow", "0px 5px 12px #00000090"),
                 ("border-top", $"3px dashed #cbbd9c"), ("border-bottom", $"3px dashed #cbbd9c")).Add(
             Box(0, 0, 324, 562).Art(PaperTexture, "cover").WithStyle("opacity", "0.35"),
             Text("SALES SLIP", 12, Ink, null, 2).At(18, 14), Text("ALL SALES FINAL", 12, Ink, null, 2).WithStyles(("horizontal-align", "right"), ("margin-top", "14px"), ("margin-right", "18px")),
@@ -92,7 +99,7 @@ internal static class Layout
                 SoulIcon(26, Mint), Text("0", 27, Mint, "souls").WithStyle("vertical-align", "center")),
             Text("ITEM SLOTS", 12, Ink, null, 2).At(20, 100), Text("", 15, Ink, "slots").WithStyles(("horizontal-align", "right"), ("margin-top", "97px"), ("margin-right", "20px")),
             Rule(122),
-            Box(0, 126, 324, 380, "results"),
+            Box(0, 126, 324, 380, "results").Add(result),
             Rule(510),
             Text("Nothing bought here can be sold", 12.5, Ink, null, 0, Body).WithStyles(("horizontal-align", "center"), ("margin-top", "518px")),
             Text(odds, 12.5, Ink, null, 0, Body).WithStyles(("horizontal-align", "center"), ("margin-top", "536px")));
@@ -104,7 +111,7 @@ internal static class Layout
         UI.Container(id).Size(h * .55, h).Art(Soul, "contain").WithStyles(("wash-color", color), ("vertical-align", "center"), ("margin-right", Px(h * .22)));
 
     private static UIButton SpinButton(Palette p) =>
-        UI.Button("spin", "").OnClick("spin").At(844, 598).Size(324, 92).Fill(Black).WithStyle("box-shadow", "0px 6px 0px #00000088")
+        UI.Button("spin", "").OnClick("spin").At(0, 584).Size(324, 92).Fill(Black).WithStyle("box-shadow", "0px 6px 0px #00000088")
             .WithTransition("transform", "0.08s", "ease-out").WithPressStyle("transform", "translateY(4px)").WithHoverStyle("background-color", "#2a2118").Add(
                 Box(5, 5, 314, 82, "spinline").Border(2, p.Accent),
                 UI.Vertical().Center().Add(
@@ -115,7 +122,7 @@ internal static class Layout
                     Text("", 13, Short, "spinS", 1).WithStyles(("horizontal-align", "center"), ("visibility", "collapse"))));
 
     private static UIButton SmallButton(int x, string id, string click) =>
-        UI.Button(id, "").OnClick(click).At(x, 706).Size(158, 32).Fill("#110d09d0").WithHoverStyle("background-color", "#3b332a").Add(
+        UI.Button(id, "").OnClick(click).At(x, 692).Size(158, 32).Fill("#110d09d0").WithHoverStyle("background-color", "#3b332a").Add(
             Text("", 13, Cream, id + "T", 1).Center());
 
     // ---- a card, as the game's shop draws them: backer by department and price, icon, name plate ----
@@ -153,49 +160,57 @@ internal static class Layout
         UIContainer Ring(int d) => UI.Container().Size(d, d).Center().Border(2, p.Line + "80").Round(Px(d / 2.0));
         return Box(0, 0, 792, 288, $"reel{n}").Border(3, p.Line).Fill("#e9dfc8").WithStyle("overflow", "clip").Add(
             Box(0, 0, 786, 282).Fill(p.Tint), Ring(292), Ring(438), Ring(584), Ring(730),
-            UI.Container($"eye{n}").Size(252, 252).Center().Fill(p.Accent).Round("126px").WithStyle("opacity", "0.75").WithTransition("pre-transform-scale2d", "0.2s", "ease-out"),
+            UI.Container().Size(252, 252).Center().Fill(p.Accent).Round("126px").WithStyle("opacity", "0.75"),
             Text($"{cat.ToString().ToUpperInvariant()} · {Souls(Pool.Prices[tier - 1])} DRAW", 13, p.Caption, null, 2).At(17, 7),
             Text("MIDDLE CARD WINS", 13, p.Caption, null, 2).WithStyles(("horizontal-align", "right"), ("margin-top", "7px"), ("margin-right", "17px")),
             // tall enough that the winner can grow without being cut off
             Box(19, 22, 748, 238, $"win{n}").WithStyle("overflow", "clip").Add(Strip(n, 0, cards)),
-            UI.Container().Size(160, 240).Center().Border(4, Black).Round("11px"),
-            Pointer("top", 17), Pointer("bottom", -17));
+            Pointer("top"), Pointer("bottom"));
     }
 
-    private static UIContainer Pointer(string edge, int _) =>
+    private static UIContainer Pointer(string edge) =>
         UI.Container().Size(48, 20).WithStyles(("horizontal-align", "center"), ("vertical-align", edge), ("overflow", "clip")).Add(
             Box(0, 0, 26, 26).Fill(Black).WithStyles(("horizontal-align", "center"), ("vertical-align", edge), ("transform", $"translateY({(edge == "top" ? -13 : 13)}px) rotateZ(45deg)")));
 
     public static string StripId(int n, int spin) => $"strip{n}_{spin}";
-    public static string WinnerId(int n, int spin) => $"card{n}_{spin}";
 
     public static UIContainer Strip(int n, int spin, IReadOnlyList<PoolItem> cards)
     {
         var strip = UI.Horizontal(StripId(n, spin)).Size(cards.Count * Reel.Step, 238).WithStyle("transform", "translateX(0px)");
         for (int k = 0; k < cards.Count; k++)
         {
-            var card = Face(UI.Container(k == Reel.Winner ? WinnerId(n, spin) : null), cards[k], Reel.CardWidth)
-                .WithStyles(("margin-right", Px(Reel.Gap)), ("vertical-align", "center"));
-            if (k == Reel.Winner) card.WithTransition("pre-transform-scale2d", "0.22s", "ease-out");
-            strip.Add(card);
+            strip.Add(Face(UI.Container(), cards[k], Reel.CardWidth).WithStyles(("margin-right", Px(Reel.Gap)), ("vertical-align", "center")));
         }
         return strip;
     }
 
     // ---- the pool: everything in this draw, with what can't come up greyed out ----
 
-    public static string CellId(int n, int index) => $"cell{n}_{index}";
+    public static string CellId(int n, int index) => $"cell{index}_{n}";
 
-    private static UIContainer TierBox(int n, Category cat, int tier, string title, string count)
+    private static UIContainer TierBox(int n, Category cat, int tier, string title, string count, int cards)
     {
         var p = Of(cat);
         bool dark = tier == 4;
         var box = Box(0, 0, 792, 312, $"pool{n}").Border(tier == 4 ? 2 : tier, dark ? Black : p.Line).Fill(dark ? p.Dark : "#fff4dc38");
         if (tier is 2 or 4) box.Add(Box(4, 4, tier == 4 ? 780 : 780, 300).Border(1, dark ? Cream + "99" : p.Line));
-        box.Add(Box(610, 92, 150, 150).Art(TabIcon(cat), "contain").WithStyles(("opacity", dark ? "0.3" : "0.17"), ("wash-color", dark ? p.Accent : p.Caption)),
-            Text(title, 21, dark ? Cream : p.Caption).At(452, 9),
+        var last = cards == 0 ? default : CellSpot(Fit(cards).Columns - 1, cards);
+        if (last.X + last.W < 28 + 600) // no room beside the cards otherwise
+            box.Add(Box(610, 92, 150, 150).Art(TabIcon(cat), "contain").WithStyles(("opacity", dark ? "0.3" : "0.17"), ("wash-color", dark ? p.Accent : p.Caption)));
+        box.Add(
+            Text(title, 21, dark ? Cream : p.Caption).At(474, 9),
             Text(count, 13, dark ? Cream : p.Caption, null, 1, Body).WithStyles(("horizontal-align", "right"), ("margin-top", "15px"), ("margin-right", "18px")));
         return box;
+    }
+
+    /// <summary>Where a pool card sits on the page, for the highlight ring: left, top, width, height.</summary>
+    public static (double X, double Y, double W, double H) CellSpot(int index, int count)
+    {
+        var (cols, w) = Fit(count);
+        double h = Math.Round(w * 128 / 82);
+        int rows = (count + cols - 1) / cols;
+        double top = (GridH - rows * h - (rows - 1) * 4) / 2;
+        return (28 + GridX + index % cols * (w + 4), 426 + GridY + top + index / cols * (h + 4), w, h);
     }
 
     private static (int Columns, double Width) Fit(int count)
@@ -213,26 +228,29 @@ internal static class Layout
     private static UIContainer Grid<T>(IReadOnlyList<T> items, Func<T, int, double, UINode> cell)
     {
         var (cols, w) = Fit(items.Count);
-        var grid = UI.Vertical().WithStyles(("margin-left", "16px"), ("margin-top", "44px"), ("width", Px(GridW)), ("height", Px(GridH)));
+        double first = CellSpot(0, items.Count).Y - 426;
+        var grid = UI.Vertical().At(GridX, first).WithStyle("width", Px(GridW));
         for (int i = 0; i < items.Count; i += cols)
         {
-            var row = UI.Horizontal().WithStyles(("margin-bottom", "4px"), ("vertical-align", "center"));
+            var row = UI.Horizontal().WithStyle("margin-bottom", "4px");
             for (int k = i; k < Math.Min(i + cols, items.Count); k++) row.Add(cell(items[k], k, w).WithStyle("margin-right", "4px"));
             grid.Add(row);
         }
         return grid;
     }
 
-    public static UIContainer PoolBox(int n, Category cat, int tier, IReadOnlyList<(PoolItem Item, Excluded Why)> items)
+    /// <param name="won">The item the last spin gave, marked as the player's.</param>
+    public static UIContainer PoolBox(int n, Category cat, int tier, IReadOnlyList<(PoolItem Item, Excluded Why)> items, string? won)
     {
         int open = items.Count(i => i.Why == Excluded.No);
         string count = open == 0 ? "NOTHING LEFT TO WIN" : open == items.Count ? $"{open} ITEMS · 1 IN {open} EACH" : $"{open} OF {items.Count} ITEMS · 1 IN {open} EACH";
-        return TierBox(n, cat, tier, $"TIER {tier}", count).Add(Grid(items, (x, k, w) =>
+        return TierBox(n, cat, tier, $"TIER {tier}", count, items.Count).Add(Grid(items, (x, k, w) =>
         {
-            var card = Face(UI.Container(CellId(n, k)), x.Item, w, x.Why != Excluded.No);
+            var card = Face(UI.Container(), x.Item, w, x.Why != Excluded.No && x.Item.Id != won);
             if (x.Why == Excluded.No) return card.WithTransition("pre-transform-scale2d", "0.12s", "ease-out").WithHoverStyles(("pre-transform-scale2d", "1.12"), ("z-index", "10"));
-            string why = x.Why switch { Excluded.Owned => "OWNED", Excluded.NotForHero => "NOT FOR YOUR HERO", Excluded.ActivesFull => "ACTIVES FULL", _ => "NO ABILITY FITS" };
-            var tag = Text(why, Math.Clamp(w * .125, 9, 13), Cream).WithStyles(("horizontal-align", "center"), ("margin-top", Px(w * .4)), ("max-width", Px(w)), ("text-align", "center"),
+            if (x.Item.Id == won) card.WithStyles(("box-shadow", $"0px 0px 0px 4px {Mint}"), ("transform", "rotateZ(-2deg)"));
+            string why = x.Item.Id == won ? "YOURS" : x.Why switch { Excluded.Owned => "OWNED", Excluded.NotForHero => "NOT FOR YOUR HERO", Excluded.ActivesFull => "ACTIVES FULL", _ => "NO ABILITY FITS" };
+            var tag = Text(why, Math.Clamp(w * .125, 9, 13), x.Item.Id == won ? Mint : Cream).WithStyles(("horizontal-align", "center"), ("margin-top", Px(x.Item.Id == won ? -6 : w * .4)), ("max-width", Px(w)), ("text-align", "center"),
                 ("background-color", Black), ("padding", "3px 5px 2px 5px"));
             return UI.Container().Size(w, Math.Round(w * 128 / 82)).Add(card, tag);
         }));
@@ -240,7 +258,7 @@ internal static class Layout
 
     public static UIContainer ScrapBox(int n, Category cat, IReadOnlyList<PoolItem> items)
     {
-        var box = TierBox(n, cat, 1, "SCRAP AN ITEM", "CLICK ONE TWICE · NO SOULS BACK");
+        var box = TierBox(n, cat, 1, "SCRAP", "CLICK ONE TWICE · NO REFUND", items.Count);
         return items.Count == 0
             ? box.Add(Text("YOU HAVE NOTHING TO SCRAP", 24, Of(cat).Caption, null, 1).Center())
             : box.Add(Grid(items, (x, k, w) => Face(UI.Button(CellId(n, k), "").OnClick("scrap", x.Id), x, w)
@@ -257,7 +275,7 @@ internal static class Layout
         Result(n).Add(Line(top, 14, Ink, 14, 4),
             UI.Container().Size(232, 228).WithStyle("horizontal-align", "center").Add(
                 UI.Container().Size(232, 228).Art(Star, "contain").WithStyles(("wash-color", Ink), ("opacity", "0.13")),
-                UI.Container($"ask{n}").Size(112, 175).Center().Fill(Paper).Round("8px").WithStyles(("border", $"3px dashed {Ink}"), ("transform", "rotateZ(-4deg)"))
+                UI.Container($"ask_{n}").Size(112, 175).Center().Fill(Paper).Round("8px").WithStyles(("border", $"3px dashed {Ink}"), ("transform", "rotateZ(-4deg)"))
                     .WithTransition("transform", "0.45s", "ease-in-out").Add(Text("?", 64, Ink).Center())),
             Line(title, 26, Ink, 2), Line(note, 14, "#3a2a14", 4, 1));
 
@@ -265,17 +283,17 @@ internal static class Layout
     {
         var i = spin.Item;
         var p = Of(i.Category);
-        var card = Face(UI.Container($"got{n}"), i, 122).Center().WithStyles(("transform", "rotateZ(-4deg)"), ("box-shadow", "0px 5px 12px #00000080"), ("pre-transform-scale2d", "0.4"), ("opacity", "0"));
-        if (spin.Corrupted) card.Add(Box(0, 0, 122, 190).Art(CorruptedFrame(i.Active)));
+        var card = Face(UI.Container($"got_{n}"), i, 122).Center().WithStyles(("transform", "rotateZ(-4deg)"), ("box-shadow", "0px 5px 12px #00000080"), ("pre-transform-scale2d", "0.4"), ("opacity", "0"));
+        if (spin.Corrupted) card.Add(Box(0, 0, 122, 122).Art(CorruptedFrame(i.Active)));
         var r = Result(n).Add(Line("YOU GOT", 14, Ink, 10, 4),
             UI.Container().Size(232, 220).WithStyle("horizontal-align", "center").Add(
-                UI.Container($"star{n}").Size(232, 220).Art(Star, "contain").WithStyles(("wash-color", spin.Corrupted ? Red : p.Accent), ("pre-transform-scale2d", "0.2"), ("transform", "rotateZ(-50deg)")),
+                UI.Container($"star_{n}").Size(232, 220).Art(Star, "contain").WithStyles(("wash-color", spin.Corrupted ? Red : p.Accent), ("pre-transform-scale2d", "0.2"), ("transform", "rotateZ(-50deg)")),
                 card),
             Line(i.Name.ToUpperInvariant(), i.Name.Length > 18 ? 22 : 27, Ink, 2),
             Line($"{i.Category.ToString().ToUpperInvariant()} · {Souls(spin.Price)} SOULS", 14, p.Caption, 2, 1));
         if (ability != null) r.Add(Line($"IMBUED INTO {ability.ToUpperInvariant()}", 13, "#5a3a8a", 3, 1));
         if (spin.Corrupted)
-            r.Add(UI.Horizontal($"stamp{n}").WithStyles(("horizontal-align", "center"), ("margin-top", "9px"), ("padding", "5px 12px 4px 9px"), ("border", $"3px solid {Red}"),
+            r.Add(UI.Horizontal($"stamp_{n}").WithStyles(("horizontal-align", "center"), ("margin-top", "9px"), ("padding", "5px 12px 4px 9px"), ("border", $"3px solid {Red}"),
                     ("transform", "rotateZ(-3deg)"), ("pre-transform-scale2d", "2.4"), ("opacity", "0")).Add(
                 Box(0, 0, 22, 22).Art(CorruptedIcon, "contain").WithStyles(("wash-color", Red), ("margin-right", "8px"), ("vertical-align", "center")),
                 Text("CORRUPTED", 20, Red, null, 3).WithStyle("vertical-align", "center")));
@@ -302,5 +320,16 @@ internal static class Layout
                 Text((a.Slot + 1).ToString(), 17, Mint).WithStyles(("horizontal-align", "right"), ("vertical-align", "center"), ("margin-right", "12px"))));
         }
         return r.Add(Line($"The first one is used after {seconds} seconds", 12.5, "#3a2a14", 10));
+    }
+
+    /// <summary>
+    /// Panorama cuts children off at their parent's edge unless told otherwise, which would clip every card that grows,
+    /// tilts or casts a shadow. Everything that doesn't clip on purpose is told otherwise here, in one place.
+    /// </summary>
+    public static T Open<T>(T node) where T : UINode
+    {
+        if (node.Children.Count > 0 && !node.Styles.Exists(s => s.Name == "overflow")) node.WithStyle("overflow", "noclip");
+        foreach (var child in node.Children) Open(child);
+        return node;
     }
 }

@@ -45,6 +45,8 @@ public sealed class RoulettePlugin : DeadworksPluginBase, IStage
                     if (e.Caller.Slot == s && Config.Enabled) _desks[s]?.Click(click, e.ArgAt(0), e.ArgAt(1));
                 });
         }
+        Desk.Pace();
+        Desk.WarmUp(pool, Config);
         UI.ClientResync += OnClientResync;
         Timer.Every(TickSeconds.Seconds(), Tick);
 

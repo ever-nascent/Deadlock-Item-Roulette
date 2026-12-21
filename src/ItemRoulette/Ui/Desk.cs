@@ -40,6 +40,13 @@ public sealed class Desk(IPlayer player, RecipientFilter to, Machine machine, IS
     private double _awaySeconds;
     private string _shown = ""; // what the live parts of the page currently say
 
+    /// <summary>
+    /// The game shows a player six messages at a time, each for a fifth of a second, and silently drops the rest; a dropped
+    /// message here is a card that never appears. Deadworks sends 21 a second with bursts on top, which goes over as soon as
+    /// the player's game stutters. This leaves room for a stutter of a fifth of a second.
+    /// </summary>
+    public static void Pace() => (UI.BurstSize, UI.RatePerSecond) = (1, 16);
+
     public static string PanelId(int slot) => $"roulette{slot}";
 
     public Session Session { get; } = new();
@@ -90,8 +97,8 @@ public sealed class Desk(IPlayer player, RecipientFilter to, Machine machine, IS
     /// <summary>The player is leaving: whatever they paid for is given while the hero still exists.</summary>
     public void Leave()
     {
-        HandOverNow(quiet: true);
         IsOpen = false;
+        HandOverNow(quiet: true);
         _visit++;
     }
 
@@ -100,14 +107,16 @@ public sealed class Desk(IPlayer player, RecipientFilter to, Machine machine, IS
         if (Session.Pending is not { } spin) return;
         var outcome = machine.Finish(player, Session);
         if (outcome == Outcome.Waiting) { if (!quiet) RetryHandOver(spin.Id); return; }
+        if (IsOpen) { Reveal(spin, outcome, null); return; } // they came back while it was waiting
         stage.Settled(player, spin, outcome);
         if (!quiet) stage.Tell(player.Slot, Describe(spin, outcome));
     }
 
-    // No hero right now (mid-swap): keep trying, the item is paid for.
+    // No hero right now (mid-swap): keep trying, the item is paid for. Also when the page is opened again meanwhile,
+    // because the steps that would have landed this spin belonged to the visit that ended.
     private void RetryHandOver(int spinId) => stage.After(1, () =>
     {
-        if (!IsOpen && Session.Pending?.Id == spinId) HandOverNow();
+        if (Session.Pending?.Id == spinId) HandOverNow();
     });
 
     public string Describe(Spin spin, Outcome outcome) => outcome == Outcome.Granted
@@ -124,7 +133,7 @@ public sealed class Desk(IPlayer player, RecipientFilter to, Machine machine, IS
 
     public void Click(string what, string arg = "", string arg2 = "")
     {
-        if (!IsOpen) return;
+        if (!IsOpen || (!_ready && what != "close")) return;
         switch (what)
         {
             case "close": Close(); break;
@@ -156,9 +165,9 @@ public sealed class Desk(IPlayer player, RecipientFilter to, Machine machine, IS
         if (cell < 0) return;
         if (_armed != item)
         {
-            if (_armed != null && _cells.IndexOf(_armed) is >= 0 and var old) _panel.SetStyle(to, Layout.CellId(_pool, old), "box-shadow", "0px 0px 0px #00000000");
+            if (_armed != null && _cells.IndexOf(_armed) is >= 0 and var old) Touch(Layout.CellId(_pool, old), ("box-shadow", "0px 0px 0px 0px #00000000"));
             _armed = item;
-            _panel.SetStyle(to, Layout.CellId(_pool, cell), "box-shadow", $"0px 0px 0px 4px {Red}");
+            Touch(Layout.CellId(_pool, cell), ("box-shadow", $"0px 0px 0px 5px {Red}"));
             return;
         }
         if (machine.Scrap(player, Session, item))
@@ -195,25 +204,30 @@ public sealed class Desk(IPlayer player, RecipientFilter to, Machine machine, IS
         _strip = spin.Id;
         string strip = Layout.StripId(_reel, _strip);
         // New strip first: it starts with the same five cards, so taking the old one away can't be seen.
-        _panel.AppendChild(to, $"win{_reel}", Layout.Strip(_reel, _strip, reel.Cards));
+        _panel.AppendChild(to, $"win{_reel}", Layout.Open(Layout.Strip(_reel, _strip, reel.Cards)));
         _panel.RemoveChild(to, old);
+        Forget(old, " ");
+        Flash(false);
         _visible = [.. reel.Cards.Skip(Reel.Winner - Reel.Visible / 2).Take(Reel.Visible)];
         ShowResult(n => Layout.Waiting(n, "ROLLING", "GOOD LUCK", $"{Souls(spin.Price)} souls on the counter"));
         int ask = _result;
-        stage.After(0.15, () => { if (visit == _visit && ask == _result) _panel.SetStyle(to, $"ask{ask}", "transform", "rotateZ(5deg)"); });
+        stage.After(0.15, () => { if (visit == _visit && ask == _result) Touch($"ask_{ask}", ("transform", "rotateZ(5deg)")); });
         stage.Sound(player.Slot, "UI.ItemDraft.RevolverSpin");
 
         double seconds = SpinSeconds;
         void Step(double at, Action action) => stage.After(at, () => { if (visit == _visit && Session.Pending?.Id == spin.Id) action(); });
 
-        Step(StripLead, () => _panel.Animate(to, strip, "transform", $"translateX(-{reel.FirstStop}px)", $"{seconds:0.##}s", Reel.Timing));
+        // After a redraw the page already shows the winner's cards, and this strip is gone.
+        void Move(double distance, string time, string timing) { if (_strip == spin.Id) _panel.Animate(to, strip, "transform", $"translateX(-{distance}px)", time, timing); }
+
+        Step(StripLead, () => Move(reel.FirstStop, $"{seconds:0.##}s", Reel.Timing));
         foreach (var (at, card) in reel.Ticks(seconds, 0.11))
             Step(StripLead + at, () =>
             {
                 Light(_cells.IndexOf(reel.Cards[card].Id));
                 stage.Sound(player.Slot, $"UI.Shop.Mod.Hover.{Session.Category}", 0.55f);
             });
-        Step(StripLead + seconds + NetworkSlack, () => _panel.Animate(to, strip, "transform", $"translateX(-{Reel.Travel}px)", "0.25s", "ease-in-out"));
+        Step(StripLead + seconds + NetworkSlack, () => Move(Reel.Travel, "0.25s", "ease-in-out"));
         Step(StripLead + seconds + NetworkSlack + Settle, () => Land(spin));
     }
 
@@ -224,20 +238,23 @@ public sealed class Desk(IPlayer player, RecipientFilter to, Machine machine, IS
         if (outcome == Outcome.Waiting) { stage.After(0.5, () => { if (visit == _visit) Land(spin); }); return; }
         if (outcome == Outcome.Nothing) return;
 
-        if (_strip != 0) _panel.SetStyle(to, Layout.WinnerId(_reel, _strip), "pre-transform-scale2d", "1.06");
-        Pulse($"eye{_reel}", "1.2", 0.2);
-
+        Flash(true);
         if (outcome != Outcome.ChooseAbility) { Reveal(spin, outcome, null); return; }
 
+        AskAbility(spin);
+        stage.Sound(player.Slot, $"UI.ItemDraft.Appear.{spin.Item.Category}");
+        Refresh(0);
+        stage.After(Config.ChooseSeconds, () => { if (visit == _visit) Choose(spin.Id, spin.Abilities[0]); });
+    }
+
+    private void AskAbility(Spin spin)
+    {
         var abilities = spin.Abilities.Select(a =>
         {
             var info = stage.AbilityName(player.Slot, a) is { } id ? machine.Pool.Abilities.GetValueOrDefault(id) : null;
             return (a, info?.Name ?? $"Ability {a + 1}", info?.Icon);
         }).ToList();
         ShowResult(n => Layout.ChooseAbility(n, spin, abilities, Config.ChooseSeconds));
-        stage.Sound(player.Slot, $"UI.ItemDraft.Appear.{spin.Item.Category}");
-        Refresh(0);
-        stage.After(Config.ChooseSeconds, () => { if (visit == _visit) Choose(spin.Id, spin.Abilities[0]); });
     }
 
     private void Choose(int spinId, int ability)
@@ -270,15 +287,15 @@ public sealed class Desk(IPlayer player, RecipientFilter to, Machine machine, IS
         void Step(double at, Action action) => stage.After(at, () => { if (visit == _visit && n == _result) action(); });
         Step(0.12, () =>
         {
-            Pop($"star{n}", "1.12", "rotateZ(4deg)", null, 0.24);
-            Pop($"got{n}", "1.1", "rotateZ(-4deg)", "1", 0.18);
+            Pop($"star_{n}", "1.12", "rotateZ(4deg)", null, 0.24);
+            Pop($"got_{n}", "1.1", "rotateZ(-4deg)", "1", 0.18);
         });
         Step(0.4, () =>
         {
-            Pop($"star{n}", "1.0", "rotateZ(0deg)", null, 0.16);
-            Pop($"got{n}", "1.0", "rotateZ(-4deg)", "1", 0.14);
+            Pop($"star_{n}", "1.0", "rotateZ(0deg)", null, 0.16);
+            Pop($"got_{n}", "1.0", "rotateZ(-4deg)", "1", 0.14);
         });
-        if (spin.Corrupted) Step(0.6, () => Pop($"stamp{n}", "1.0", "rotateZ(-3deg)", "1", 0.16));
+        if (spin.Corrupted) Step(0.6, () => Pop($"stamp_{n}", "1.0", "rotateZ(-3deg)", "1", 0.16));
     }
 
     private void Pop(string node, string scale, string transform, string? opacity, double seconds)
@@ -287,7 +304,7 @@ public sealed class Desk(IPlayer player, RecipientFilter to, Machine machine, IS
         List<(string, string)> styles = [("transition-property", "pre-transform-scale2d, transform, opacity"), ("transition-duration", $"{time}, {time}, {time}"),
             ("transition-timing-function", "ease-out, ease-out, ease-out"), ("pre-transform-scale2d", scale), ("transform", transform)];
         if (opacity != null) styles.Add(("opacity", opacity));
-        _panel.SetStyles(to, node, [.. styles]);
+        Touch(node, [.. styles]);
     }
 
     private void Pulse(string node, string scale, double seconds)
@@ -297,30 +314,73 @@ public sealed class Desk(IPlayer player, RecipientFilter to, Machine machine, IS
         stage.After(seconds, () => { if (visit == _visit && IsOpen) _panel.SetStyle(to, node, "pre-transform-scale2d", "1.0"); });
     }
 
+    /// <summary>The winner's window lights up when the reel stops.</summary>
+    private void Flash(bool on) => _panel.SetStyles(to, "frame", ("border-color", on ? Mint : Black), ("pre-transform-scale2d", on ? "1.04" : "1.0"));
+
     /// <summary>Rings the pool card that is under the pointer; -1 for none.</summary>
     private void Light(int cell)
     {
         if (cell == _lit) return;
-        if (_lit >= 0) _panel.SetStyle(to, Layout.CellId(_pool, _lit), "box-shadow", "0px 0px 0px #00000000");
-        if (cell >= 0) _panel.SetStyle(to, Layout.CellId(_pool, cell), "box-shadow", $"0px 0px 0px 3px {Mint}");
+        if (cell < 0) _panel.SetStyle(to, "ring", "visibility", "collapse");
+        else
+        {
+            var (x, y, w, h) = Layout.CellSpot(cell, _cells.Count);
+            _panel.SetStyles(to, "ring", ("visibility", "visible"), ("width", Px(w + 8)), ("height", Px(h + 8)), ("transform", $"translateX({Px(x - 4)}) translateY({Px(y - 4)})"));
+        }
         _lit = cell;
     }
 
     // ---- drawing ----
 
+    /// <summary>
+    /// Sends the page in four pieces over a few server ticks, all before it fades in. Packing a message takes the server
+    /// four times as long when it is twice as big; in one piece it was a 20 ms hitch for everyone on the server.
+    /// </summary>
     private void Draw(bool keepReel = false)
     {
-        _reel = _pool = _result = 0;
+        _ready = false;
         _shown = "";
-        _panel.BuildLayout(to, Layout.Page(Session.Category, Config));
-        Colour();
-        DrawReel(keepReel);
-        DrawPool();
-        // Redrawn in the middle of a spin: say so, and let the spin's own steps show the result.
-        if (Session.Phase == Phase.Spinning) ShowResult(n => Layout.Waiting(n, "ROLLING", "GOOD LUCK", "your result is on its way"));
-        else if (Session.Phase == Phase.ChoosingAbility && Session.Pending is { } spin) { Session.Phase = Phase.Spinning; Land(spin); }
-        else ShowResult(n => Layout.Waiting(n, "NO SALE YET", "WHAT WILL IT BE?", "pick a draw, then spin"));
-        Refresh(0);
+        _touched.Clear();
+        if (!keepReel || _visible.Count < Reel.Visible) Shuffle();
+        _strip = _reel = _pool = 0;
+        _lit = -1;
+        _panel.BuildLayout(to, Layout.Open(Layout.Page(Session.Category)));
+
+        int visit = _visit, drawing = ++_drawing;
+        void Then(double at, Action action) => stage.After(at, () => { if (visit == _visit && drawing == _drawing) action(); });
+        Then(0.02, () =>
+        {
+            // Redrawn in the middle of a spin: say so, and let the spin's own steps show the result.
+            var result = Session.Phase != Phase.Idle ? Layout.Waiting(_result = ++_generation, "ROLLING", "GOOD LUCK", "your result is on its way")
+                : Layout.Waiting(_result = ++_generation, "NO SALE YET", "WHAT WILL IT BE?", "pick a draw, then spin");
+            _panel.AppendChild(to, "side", Layout.Open(Layout.Side(Session.Category, Config, result)));
+        });
+        Then(0.04, () => DrawReel(shuffle: false));
+        Then(0.06, () =>
+        {
+            DrawPool();
+            _ready = true;
+            Colour();
+            Refresh(0);
+            if (Session.Phase == Phase.ChoosingAbility && Session.Pending is { } spin) AskAbility(spin);
+        });
+    }
+    private bool _ready; // the whole page has been sent; until then there is nothing to click or update
+    private int _drawing;
+
+    /// <summary>Builds a page for nobody, so the first player to open one doesn't wait for .NET to compile it.</summary>
+    public static void WarmUp(Pool pool, RouletteConfig config)
+    {
+        var panel = UI.Panel("roulettewarm");
+        var nobody = new RecipientFilter();
+        var items = pool.Draw(Category.Spirit, 4).ToList();
+        for (int i = 0; i < 15; i++)
+        {
+            panel.BuildLayout(nobody, Layout.Open(Layout.Page(Category.Spirit)));
+            panel.AppendChild(nobody, "side", Layout.Open(Layout.Side(Category.Spirit, config, Layout.Waiting(1, "", "", ""))));
+            panel.AppendChild(nobody, "reels", Layout.Open(Layout.ReelBox(1, Category.Spirit, 4, items.Take(5).ToList())));
+            panel.AppendChild(nobody, "pools", Layout.Open(Layout.PoolBox(1, Category.Spirit, 4, items.ConvertAll(x => (x, Excluded.No)), null)));
+        }
     }
 
     /// <summary>Swaps one piece for a new version without a flash: the new one goes on top, then the old one goes.</summary>
@@ -328,36 +388,71 @@ public sealed class Desk(IPlayer player, RecipientFilter to, Machine machine, IS
     {
         int old = generation;
         generation = ++_generation;
-        _panel.AppendChild(to, holder, build(generation));
-        if (old != 0) _panel.RemoveChild(to, prefix + old);
+        _panel.AppendChild(to, holder, Layout.Open(build(generation)));
+        if (old == 0) return;
+        _panel.RemoveChild(to, prefix + old);
+        Forget(prefix + old, '_' + old.ToString());
+    }
+
+    /// <summary>
+    /// A moment later, when the connection is quiet: removes the old piece again in case the first message was lost, and the
+    /// styled nodes inside it by name, because Deadworks keeps re-sending styles until their own node is removed.
+    /// </summary>
+    private void Forget(string piece, string suffix)
+    {
+        var inside = _touched.Where(t => t.EndsWith(suffix)).ToList();
+        _touched.ExceptWith(inside);
+        int visit = _visit;
+        stage.After(1.2, () =>
+        {
+            if (visit != _visit) return;
+            _panel.RemoveChild(to, piece);
+            foreach (string node in inside) _panel.RemoveChild(to, node);
+        });
     }
     private int _generation;
+    private readonly HashSet<string> _touched = [];
 
-    private void DrawReel(bool keep = false)
+    /// <summary>Changes the style of a node that belongs to one generation of a piece (its id ends in _generation).</summary>
+    private void Touch(string node, params (string, string)[] styles)
+    {
+        _touched.Add(node);
+        _panel.SetStyles(to, node, styles);
+    }
+
+    private void Shuffle()
     {
         var items = machine.Eligible(player, Session.Category, Session.Tier);
-        if (!keep || _visible.Count < Reel.Visible) _visible = Reel.Shuffle(items.Count > 0 ? items : machine.Pool.Draw(Session.Category, Session.Tier), _random);
+        _visible = Reel.Shuffle(items.Count > 0 ? items : machine.Pool.Draw(Session.Category, Session.Tier), _random);
+    }
+
+    private void DrawReel(bool shuffle = true)
+    {
+        if (shuffle) Shuffle();
         _strip = 0;
+        Flash(false);
         Replace("reels", "reel", ref _reel, n => Layout.ReelBox(n, Session.Category, Session.Tier, _visible));
     }
 
     private void DrawPool()
     {
+        Light(-1);
+        Replace("pools", "pool", ref _pool, Pool);
+    }
+
+    private UINode Pool(int n)
+    {
         _armed = null;
-        _lit = -1;
+        _owned = OwnedKey();
         if (_scrapping)
         {
             var owned = player.Items.Select(machine.Pool.Find).OfType<PoolItem>().OrderBy(i => i.Tier).ThenBy(i => i.Name).ToList();
             _cells = owned.ConvertAll(i => i.Id);
-            Replace("pools", "pool", ref _pool, n => Layout.ScrapBox(n, Session.Category, owned));
+            return Layout.ScrapBox(n, Session.Category, owned);
         }
-        else
-        {
-            var items = machine.Pool.Draw(Session.Category, Session.Tier).Select(i => (i, machine.Exclusion(player, i))).ToList();
-            _cells = items.ConvertAll(i => i.i.Id);
-            Replace("pools", "pool", ref _pool, n => Layout.PoolBox(n, Session.Category, Session.Tier, items));
-        }
-        _owned = OwnedKey();
+        var items = machine.Pool.Draw(Session.Category, Session.Tier).Select(i => (i, machine.Exclusion(player, i))).ToList();
+        _cells = items.ConvertAll(i => i.i.Id);
+        return Layout.PoolBox(n, Session.Category, Session.Tier, items, Session is { Last: { } last, LastRefunded: false } && player.Items.Contains(last.Item.Id) ? last.Item.Id : null);
     }
     private string _owned = "";
     private string OwnedKey() => string.Join(',', player.Items.Order()) + player.Hero;
@@ -383,7 +478,7 @@ public sealed class Desk(IPlayer player, RecipientFilter to, Machine machine, IS
     /// </summary>
     public void Refresh(double elapsed)
     {
-        if (!IsOpen) return;
+        if (!IsOpen || !_ready) return;
         if (elapsed > 0 && Session.Phase == Phase.Idle)
         {
             // Pushed out of the shop: a second's grace, then give the player their controls back.
@@ -407,7 +502,7 @@ public sealed class Desk(IPlayer player, RecipientFilter to, Machine machine, IS
 
         for (int tier = 1; tier <= 4; tier++)
         {
-            bool on = tier == Session.Tier, afford = souls >= Pool.Prices[tier - 1];
+            bool on = tier == Session.Tier, afford = souls >= ItemRoulette.Pool.Prices[tier - 1];
             _panel.SetStyle(to, "price" + tier, "pre-transform-scale2d", on ? "1.16" : "0.92");
             _panel.SetStyle(to, $"price{tier}T", "color", afford ? on ? Mint : DimMint : on ? Short : "#8f5a50");
         }
